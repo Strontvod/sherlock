@@ -1,0 +1,286 @@
+{
+  "presets": {
+    "conservative": {
+      "description": "Low-risk configuration for capital preservation",
+      "parameters": {
+        "RiskPercentage": 0.5,
+        "MaxDailyDrawdown": 3.0,
+        "MaxOpenPositions": 2,
+        "MaxCorrelatedPositions": 1,
+        "FastMAPeriod": 12,
+        "SlowMAPeriod": 30,
+        "RSIPeriod": 14,
+        "RSIOverbought": 75,
+        "RSIOversold": 25,
+        "RiskRewardRatio": 2.5,
+        "MinSignalStrength": 3,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.5,
+        "BreakEvenATRMultiplier": 1.0,
+        "MaxTradeDurationHours": 24,
+        "ActiveStrategy": "Adaptive"
+      },
+      "recommendedTimeframes": ["H4", "D1"],
+      "expectedMonthlyReturn": "2-5%",
+      "expectedMaxDrawdown": "3-5%"
+    },
+    "moderate": {
+      "description": "Balanced configuration for steady growth (DEFAULT)",
+      "parameters": {
+        "RiskPercentage": 1.5,
+        "MaxDailyDrawdown": 5.0,
+        "MaxOpenPositions": 3,
+        "MaxCorrelatedPositions": 2,
+        "FastMAPeriod": 10,
+        "SlowMAPeriod": 25,
+        "RSIPeriod": 14,
+        "RSIOverbought": 70,
+        "RSIOversold": 30,
+        "RiskRewardRatio": 2.0,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.0,
+        "BreakEvenATRMultiplier": 1.5,
+        "MaxTradeDurationHours": 48,
+        "ActiveStrategy": "Adaptive"
+      },
+      "recommendedTimeframes": ["H1", "H4"],
+      "expectedMonthlyReturn": "5-10%",
+      "expectedMaxDrawdown": "8-12%"
+    },
+    "aggressive": {
+      "description": "High-risk configuration for maximum growth potential",
+      "parameters": {
+        "RiskPercentage": 2.5,
+        "MaxDailyDrawdown": 8.0,
+        "MaxOpenPositions": 4,
+        "MaxCorrelatedPositions": 3,
+        "FastMAPeriod": 8,
+        "SlowMAPeriod": 20,
+        "RSIPeriod": 10,
+        "RSIOverbought": 65,
+        "RSIOversold": 35,
+        "RiskRewardRatio": 1.8,
+        "MinSignalStrength": 1,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 1.5,
+        "BreakEvenATRMultiplier": 2.0,
+        "MaxTradeDurationHours": 72,
+        "ActiveStrategy": "Adaptive"
+      },
+      "recommendedTimeframes": ["M30", "H1"],
+      "expectedMonthlyReturn": "10-20%",
+      "expectedMaxDrawdown": "15-25%"
+    },
+    "trendFollowing": {
+      "description": "Optimized for trending markets (strong directional moves)",
+      "parameters": {
+        "RiskPercentage": 1.5,
+        "MaxDailyDrawdown": 5.0,
+        "MaxOpenPositions": 3,
+        "MaxCorrelatedPositions": 2,
+        "FastMAPeriod": 9,
+        "SlowMAPeriod": 21,
+        "RSIPeriod": 14,
+        "RSIOverbought": 80,
+        "RSIOversold": 20,
+        "RiskRewardRatio": 2.5,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.5,
+        "BreakEvenATRMultiplier": 1.0,
+        "MaxTradeDurationHours": 96,
+        "ActiveStrategy": "TrendFollowing"
+      },
+      "recommendedTimeframes": ["H1", "H4", "D1"],
+      "bestMarketConditions": "Strong directional trends, low chop",
+      "expectedMonthlyReturn": "8-15%",
+      "expectedMaxDrawdown": "10-15%"
+    },
+    "meanReversion": {
+      "description": "Optimized for ranging/sideways markets",
+      "parameters": {
+        "RiskPercentage": 1.0,
+        "MaxDailyDrawdown": 4.0,
+        "MaxOpenPositions": 3,
+        "MaxCorrelatedPositions": 2,
+        "FastMAPeriod": 10,
+        "SlowMAPeriod": 25,
+        "RSIPeriod": 14,
+        "RSIOverbought": 70,
+        "RSIOversold": 30,
+        "BollingerPeriod": 20,
+        "BollingerStdDev": 2.0,
+        "RiskRewardRatio": 1.5,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 1.5,
+        "BreakEvenATRMultiplier": 1.0,
+        "MaxTradeDurationHours": 24,
+        "ActiveStrategy": "MeanReversion"
+      },
+      "recommendedTimeframes": ["M15", "H1"],
+      "bestMarketConditions": "Range-bound, low volatility",
+      "expectedMonthlyReturn": "4-8%",
+      "expectedMaxDrawdown": "6-10%"
+    },
+    "breakout": {
+      "description": "Optimized for breakout opportunities",
+      "parameters": {
+        "RiskPercentage": 1.5,
+        "MaxDailyDrawdown": 6.0,
+        "MaxOpenPositions": 2,
+        "MaxCorrelatedPositions": 1,
+        "FastMAPeriod": 10,
+        "SlowMAPeriod": 25,
+        "BollingerPeriod": 20,
+        "BollingerStdDev": 2.0,
+        "RiskRewardRatio": 3.0,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 3.0,
+        "BreakEvenATRMultiplier": 1.5,
+        "MaxTradeDurationHours": 48,
+        "ActiveStrategy": "Breakout"
+      },
+      "recommendedTimeframes": ["H1", "H4"],
+      "bestMarketConditions": "Post consolidation, high-impact news",
+      "expectedMonthlyReturn": "8-18%",
+      "expectedMaxDrawdown": "12-18%"
+    },
+    "goldFocused": {
+      "description": "Optimized specifically for XAUUSD trading",
+      "parameters": {
+        "EnableGold": true,
+        "EnableEURUSD": false,
+        "EnableGBPUSD": false,
+        "EnableBTCUSD": false,
+        "RiskPercentage": 1.0,
+        "MaxDailyDrawdown": 5.0,
+        "MaxOpenPositions": 2,
+        "FastMAPeriod": 12,
+        "SlowMAPeriod": 26,
+        "RSIPeriod": 14,
+        "RSIOverbought": 75,
+        "RSIOversold": 25,
+        "RiskRewardRatio": 2.0,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.0,
+        "ActiveStrategy": "Adaptive"
+      },
+      "recommendedTimeframes": ["H1", "H4"],
+      "notes": "Gold-specific optimization with wider stops for volatility",
+      "expectedMonthlyReturn": "5-12%",
+      "expectedMaxDrawdown": "8-12%"
+    },
+    "cryptoFocused": {
+      "description": "Optimized specifically for BTCUSD trading",
+      "parameters": {
+        "EnableGold": false,
+        "EnableEURUSD": false,
+        "EnableGBPUSD": false,
+        "EnableBTCUSD": true,
+        "RiskPercentage": 0.75,
+        "MaxDailyDrawdown": 6.0,
+        "MaxOpenPositions": 1,
+        "FastMAPeriod": 8,
+        "SlowMAPeriod": 21,
+        "RSIPeriod": 10,
+        "RSIOverbought": 65,
+        "RSIOversold": 35,
+        "RiskRewardRatio": 2.5,
+        "MinSignalStrength": 2,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.5,
+        "ActiveStrategy": "TrendFollowing"
+      },
+      "recommendedTimeframes": ["H1", "H4"],
+      "notes": "Crypto-specific with lower risk due to high volatility",
+      "expectedMonthlyReturn": "10-25%",
+      "expectedMaxDrawdown": "15-25%"
+    },
+    "competition": {
+      "description": "Optimized balance for trading competition performance",
+      "parameters": {
+        "EnableGold": true,
+        "EnableEURUSD": true,
+        "EnableGBPUSD": true,
+        "EnableBTCUSD": true,
+        "RiskPercentage": 2.0,
+        "MaxDailyDrawdown": 6.0,
+        "MaxOpenPositions": 3,
+        "MaxCorrelatedPositions": 2,
+        "EvaluationPeriod": 50,
+        "FastMAPeriod": 10,
+        "SlowMAPeriod": 25,
+        "RSIPeriod": 14,
+        "RSIOverbought": 70,
+        "RSIOversold": 30,
+        "MACDFastPeriod": 12,
+        "MACDSlowPeriod": 26,
+        "MACDSignalPeriod": 9,
+        "BollingerPeriod": 20,
+        "BollingerStdDev": 2.0,
+        "ATRPeriod": 14,
+        "RiskRewardRatio": 2.0,
+        "UseTrailingStop": true,
+        "TrailingStopATRMultiplier": 2.0,
+        "BreakEvenATRMultiplier": 1.5,
+        "MaxTradeDurationHours": 48,
+        "MinSignalStrength": 2,
+        "ActiveStrategy": "Adaptive"
+      },
+      "recommendedTimeframes": ["H1"],
+      "notes": "Balanced for competition with slightly higher risk for returns",
+      "expectedMonthlyReturn": "8-15%",
+      "expectedMaxDrawdown": "10-15%"
+    }
+  },
+  "optimizationRanges": {
+    "FastMAPeriod": { "min": 5, "max": 20, "step": 1 },
+    "SlowMAPeriod": { "min": 15, "max": 50, "step": 5 },
+    "RSIPeriod": { "min": 7, "max": 21, "step": 2 },
+    "RSIOverbought": { "min": 65, "max": 80, "step": 5 },
+    "RSIOversold": { "min": 20, "max": 35, "step": 5 },
+    "RiskRewardRatio": { "min": 1.5, "max": 3.0, "step": 0.25 },
+    "RiskPercentage": { "min": 0.5, "max": 2.5, "step": 0.25 },
+    "MinSignalStrength": { "min": 1, "max": 4, "step": 1 },
+    "TrailingStopATRMultiplier": { "min": 1.5, "max": 3.0, "step": 0.25 }
+  },
+  "marketConditionGuidelines": {
+    "highVolatility": {
+      "recommended": ["conservative", "meanReversion"],
+      "avoid": ["aggressive", "breakout"],
+      "adjustments": {
+        "RiskPercentage": "Reduce by 25-50%",
+        "TrailingStopATRMultiplier": "Increase by 0.5-1.0",
+        "MaxOpenPositions": "Reduce by 1-2"
+      }
+    },
+    "lowVolatility": {
+      "recommended": ["breakout", "aggressive"],
+      "avoid": ["trendFollowing"],
+      "adjustments": {
+        "MinSignalStrength": "Reduce by 1",
+        "RiskRewardRatio": "Increase by 0.5"
+      }
+    },
+    "strongTrend": {
+      "recommended": ["trendFollowing", "aggressive"],
+      "avoid": ["meanReversion"],
+      "adjustments": {
+        "MaxTradeDurationHours": "Increase by 24-48",
+        "TrailingStopATRMultiplier": "Increase by 0.5"
+      }
+    },
+    "ranging": {
+      "recommended": ["meanReversion", "conservative"],
+      "avoid": ["trendFollowing", "breakout"],
+      "adjustments": {
+        "RiskRewardRatio": "Reduce to 1.5",
+        "MaxTradeDurationHours": "Reduce to 24"
+      }
+    }
+  }
+}
